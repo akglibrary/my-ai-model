@@ -43,6 +43,48 @@ Answer length:
 
 **FormFillerPkg**
 *   **Versioning**: Migrations follow a strict timestamp format (`VersionYYYYMMDDHHMMSS`).
-*   **Component Structure**: Components split into logical groups (`ReqCla
+*   **Component Structure**: Request classes in `ReqClasses`, response classes in `ResClasses`; `DbOperation` is split into Traits.
 [END PROJECT RULES]
+
+Follow these rules when you write code:
+- Database code goes only in the DbOperation class, using Laminas\Db.
+- A handler gets its objects in the constructor. Its factory takes them from the container.
+- A handler catches Throwable and returns a JsonResponse.
+
+Example of a factory:
+```php
+class UserDetailHandlerFactory
+{
+    public function __invoke(ContainerInterface $container): UserDetailHandler
+    {
+        return new UserDetailHandler(
+            $container->get(UserDetailModel::class)
+        );
+    }
+}
+```
+
+Example of a handler:
+```php
+class UserDetailHandler implements RequestHandlerInterface
+{
+    public function __construct(private UserDetailModel $modelObj)
+    {
+    }
+
+    public function handle(ServerRequestInterface $request): ResponseInterface
+    {
+        $res = ['ss' => false, 'msg' => '', 'payload' => null];
+
+        try {
+            $res['payload'] = $this->modelObj->getUserDetail($request->getParsedBody());
+            $res['ss']      = true;
+        } catch (Throwable $ex) {
+            $res['msg'] = $ex->getMessage();
+        }
+
+        return new JsonResponse($res);
+    }
+}
+```
 """

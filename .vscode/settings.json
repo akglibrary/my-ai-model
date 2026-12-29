@@ -1,5 +1,48 @@
 {
-    "cSpell.words": [
-        "specialise"
-    ]
+	"diffEditor.renderSideBySide": true,
+	"diffEditor.useInlineViewWhenSpaceIsLimited": false,	
+	"workbench.editor.enablePreview": false,
+	"workbench.editor.enablePreviewFromQuickOpen": false,	
+	"workbench.iconTheme": "vscode-icons",
+	"window.autoDetectColorScheme": false,
+	"editor.minimap.enabled": false,
+	"files.autoSave": "afterDelay",
+	"search.exclude": {
+		"**/vendor": false,
+		"graphify-out": true,
+		"**/*.log": true
+	},
+	"cSpell.words": [
+	],
+	"workbench.colorCustomizations": {
+        "activityBar.activeBackground": "#3dffff",
+        "activityBar.activeBorder": "#15202b",
+        "activityBar.background": "#3dffff",
+        "activityBar.foreground": "#15202b",
+        "activityBar.inactiveForeground": "#15202b99",
+        "activityBarBadge.background": "#ff60ff",
+        "activityBarBadge.foreground": "#15202b",
+        "activityBarTop.activeBackground": "#3dffff",
+        "activityBarTop.activeBorder": "#15202b",
+        "activityBarTop.background": "#3dffff",
+        "activityBarTop.foreground": "#15202b",
+        "activityBarTop.inactiveForeground": "#15202b99",
+        "commandCenter.border": "#15202b99",
+        "commandCenter.foreground": "#15202b",
+        "sash.hoverBorder": "#3dffff",
+        "statusBar.background": "#0affff",
+        "statusBar.debuggingBackground": "#0affff",
+        "statusBar.debuggingForeground": "#15202b",
+        "statusBar.foreground": "#15202b",
+        "statusBar.inactiveBackground": "#0affff",
+        "statusBarItem.hoverBackground": "#00d6d6",
+        "statusBarItem.remoteBackground": "#ff60ff",
+        "statusBarItem.remoteForeground": "#15202b",
+        "titleBar.activeBackground": "#0affff",
+        "titleBar.activeForeground": "#15202b",
+        "titleBar.inactiveBackground": "#0affff99",
+        "titleBar.inactiveForeground": "#15202b99",
+        "modernActivityBarItem.activeForeground": "#15202b"
+    },
+	"peacock.color": "#0AFFFF"
 }
